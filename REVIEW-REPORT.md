@@ -5,11 +5,11 @@
 | Review | Status |
 |---|---|
 | Self-review during the build (Claude Code) | Done, below |
-| Joey Al | **Pending** |
-| Separate Claude session | **Pending** |
-| Gemini review | Not done (blocked, see below); the "How this was built" line doesn't claim it |
+| Independent review | Separate Claude session on commit `a0384c4`, 2026-12-27. Findings: 0. |
+| Owner review (Joey Al) | Not yet recorded |
+| Gemini review | Not done: the CLI's free sign-in no longer supports this client. Not claimed anywhere |
 
-The README's "How this was built" line ("Built with Claude Code. Reviewed by Joey Al and in a separate Claude session.") is **pending** until both reviews above are done. If either doesn't happen, the line must be changed before the repo goes public.
+The README's "How this was built" line is: "Built with Claude Code. Independently reviewed in a separate Claude session. Details in REVIEW-REPORT.md." The owner review is added to it, and to this table, once Joey Al confirms he has read the README on GitHub.
 
 The first Phase 5 run (below) was recorded on 2026-12-27 at `ee9c7c2`, when the Gemini review was still the plan. The fix pass after it is recorded under "Fix pass".
 
@@ -27,14 +27,14 @@ The first Phase 5 run (below) was recorded on 2026-12-27 at `ee9c7c2`, when the 
 | Coverage of `src/core` | 100% lines, 95.2% branches (gate: 80%) |
 | Commit identity | Every author and committer address is `users.noreply.github.com` |
 
-## Independent review
+## Gemini review (blocked)
 
-The v2 process calls for an independent review with Gemini CLI. It did not run:
+The v2 process first called for an independent review with Gemini CLI. It did not run:
 
 - **Gemini CLI 0.45.2** failed at sign-in. Google reported that the free "Gemini Code Assist for individuals" tier no longer supports this client. The failure happened before the prompt was sent, so no repository content went to the service.
 - **Safety note for the next attempt:** in an untrusted folder, Gemini CLI silently overrides `--approval-mode plan` (read-only) to `default`. Any rerun should happen in a disposable clone, as this attempt did. That clone showed 0 changed files afterwards.
 
-No other model was substituted. The repository owner decides how the independent review is done.
+No other model was substituted. The owner then chose a separate Claude session as the independent reviewer (see Status).
 
 ## Builder self-review (not independent)
 
@@ -48,7 +48,7 @@ While the gate ran, the builder (Claude Code) reviewed the server and sink code 
 
 ## Open items
 
-- The two pending reviews above.
+- The owner review (Joey Al), not yet recorded.
 - `v0.1.0` is tagged only when the repo goes public.
 
 ## Fix pass (2026-12-27)
@@ -59,3 +59,7 @@ One pass of fixes before the owner's review, pushed as one push.
 - README: test count 199 → 200; the "How this was built" line now matches the reviews actually planned (see Status).
 - Dependabot: the `actions/checkout` and `actions/setup-node` updates were merged after CI passed on each; the TypeScript 7 group PR was closed, and TypeScript major updates are now ignored in `.github/dependabot.yml` (see `docs/DECISIONS.md`).
 - Gate re-run in a fresh clone at `80d7fef`: canary caught by all three tools, gitleaks on full history clean, scanner with the private denylist 0 findings, 200 tests passed, two repeat runs green, demo green with a normal and an empty environment.
+
+## Independent review findings
+
+None for this repository in the separate Claude session's review of commit `a0384c4` (2026-12-27).

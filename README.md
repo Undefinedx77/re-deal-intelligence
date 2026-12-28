@@ -156,7 +156,7 @@ These numbers come from this repo's own test run on the synthetic samples, not f
 
 ## How this was built
 
-Built with Claude Code. Reviewed by Joey Al and in a separate Claude session.
+Built with Claude Code. Independently reviewed in a separate Claude session. Details in REVIEW-REPORT.md.
 
 ## License and contact
 
