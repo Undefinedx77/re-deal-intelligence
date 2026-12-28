@@ -1,0 +1,496 @@
+{
+  "_note": "Golden outputs from reference-logic run over sample-data. Any port (TypeScript services, n8n Code nodes) must reproduce these exactly. Regenerate with: node scripts/build-data-model.mjs",
+  "deals": [
+    {
+      "address": "1200 Example Ave, Sampleton, CA 00101",
+      "score": 14,
+      "tier": "PRIORITY",
+      "signals": [
+        "days_on_market+3",
+        "price_reductions+3",
+        "keyword:motivated+1",
+        "keyword:as_is+1",
+        "keyword:estate+1",
+        "keyword:condition+1",
+        "keyword:cash_only+1",
+        "below_median+2",
+        "vacant+1"
+      ],
+      "arv": 620000,
+      "arv_source": "neighborhood_median",
+      "repair_level": "medium",
+      "repairs": 49500,
+      "mao": 374500,
+      "suggested_offer": 355500,
+      "recommendation": "NEGOTIATE",
+      "top_buyers": [
+        {
+          "buyer_id": "buyer-001",
+          "fit_score": 99
+        },
+        {
+          "buyer_id": "buyer-003",
+          "fit_score": 83
+        }
+      ]
+    },
+    {
+      "address": "455 Placeholder Ln, Sampleton, CA 00102",
+      "score": 8,
+      "tier": "PRIORITY",
+      "signals": [
+        "days_on_market+2",
+        "price_reductions+2",
+        "keyword:motivated+1",
+        "keyword:relocation+1",
+        "below_median+1",
+        "vacant+1"
+      ],
+      "arv": 580000,
+      "arv_source": "neighborhood_median",
+      "repair_level": "medium",
+      "repairs": 59400,
+      "mao": 336600,
+      "suggested_offer": 319500,
+      "recommendation": "LONG",
+      "top_buyers": [
+        {
+          "buyer_id": "buyer-001",
+          "fit_score": 100
+        },
+        {
+          "buyer_id": "buyer-003",
+          "fit_score": 83
+        }
+      ]
+    },
+    {
+      "address": "78 Sample Ct, Example Valley, CA 00103",
+      "score": 3,
+      "tier": "PASS",
+      "signals": [
+        "days_on_market+1",
+        "price_reductions+1",
+        "below_median+1"
+      ],
+      "arv": 560000,
+      "arv_source": "neighborhood_median",
+      "repair_level": "light",
+      "repairs": 22500,
+      "mao": 359500,
+      "suggested_offer": 341500,
+      "recommendation": "LONG",
+      "top_buyers": [
+        {
+          "buyer_id": "buyer-006",
+          "fit_score": 92
+        },
+        {
+          "buyer_id": "buyer-003",
+          "fit_score": 83
+        }
+      ]
+    },
+    {
+      "address": "2301 Mock Rd, Example Valley, CA 00104",
+      "score": 7,
+      "tier": "WATCH",
+      "signals": [
+        "days_on_market+2",
+        "price_reductions+1",
+        "keyword:as_is+1",
+        "keyword:estate+1",
+        "keyword:condition+1",
+        "below_median+1"
+      ],
+      "arv": 480000,
+      "arv_source": "neighborhood_median",
+      "repair_level": "heavy",
+      "repairs": 71500,
+      "mao": 254500,
+      "suggested_offer": 241500,
+      "recommendation": "LONG",
+      "top_buyers": [
+        {
+          "buyer_id": "buyer-006",
+          "fit_score": 97
+        }
+      ]
+    },
+    {
+      "address": "990 Fixture Way, Demo Springs, CA 00105",
+      "score": 0,
+      "tier": "PASS",
+      "signals": [],
+      "arv": 510000,
+      "arv_source": "neighborhood_median",
+      "repair_level": "light",
+      "repairs": 31500,
+      "mao": 315500,
+      "suggested_offer": 299500,
+      "recommendation": "LONG",
+      "top_buyers": [
+        {
+          "buyer_id": "buyer-004",
+          "fit_score": 95
+        },
+        {
+          "buyer_id": "buyer-002",
+          "fit_score": 86
+        },
+        {
+          "buyer_id": "buyer-003",
+          "fit_score": 83
+        }
+      ]
+    },
+    {
+      "address": "14 Synthetic Dr, Demo Springs, CA 00106",
+      "score": 13,
+      "tier": "PRIORITY",
+      "signals": [
+        "days_on_market+3",
+        "price_reductions+3",
+        "keyword:motivated+1",
+        "keyword:relocation+1",
+        "keyword:condition+1",
+        "keyword:cash_only+1",
+        "below_median+2",
+        "vacant+1"
+      ],
+      "arv": 450000,
+      "arv_source": "neighborhood_median",
+      "repair_level": "medium",
+      "repairs": 33000,
+      "mao": 272000,
+      "suggested_offer": 258000,
+      "recommendation": "WORKABLE",
+      "top_buyers": [
+        {
+          "buyer_id": "buyer-004",
+          "fit_score": 100
+        },
+        {
+          "buyer_id": "buyer-002",
+          "fit_score": 89
+        },
+        {
+          "buyer_id": "buyer-003",
+          "fit_score": 83
+        }
+      ]
+    },
+    {
+      "address": "3307 Testing Blvd, Sampleton, CA 00101",
+      "score": 3,
+      "tier": "PASS",
+      "signals": [
+        "days_on_market+1",
+        "price_reductions+1",
+        "keyword:motivated+1"
+      ],
+      "arv": 620000,
+      "arv_source": "neighborhood_median",
+      "repair_level": "light",
+      "repairs": 36000,
+      "mao": 388000,
+      "suggested_offer": 368500,
+      "recommendation": "LONG",
+      "top_buyers": [
+        {
+          "buyer_id": "buyer-001",
+          "fit_score": 91
+        },
+        {
+          "buyer_id": "buyer-003",
+          "fit_score": 83
+        }
+      ]
+    },
+    {
+      "address": "560 Demo Pl, Example Valley, CA 00103",
+      "score": 8,
+      "tier": "PRIORITY",
+      "signals": [
+        "days_on_market+2",
+        "price_reductions+2",
+        "keyword:as_is+1",
+        "keyword:estate+1",
+        "keyword:condition+1",
+        "below_median+1"
+      ],
+      "arv": 681600,
+      "arv_source": "comps",
+      "repair_level": "medium",
+      "repairs": 42600,
+      "mao": 424500,
+      "suggested_offer": 403000,
+      "recommendation": "NEGOTIATE",
+      "top_buyers": [
+        {
+          "buyer_id": "buyer-006",
+          "fit_score": 85
+        },
+        {
+          "buyer_id": "buyer-003",
+          "fit_score": 83
+        }
+      ]
+    },
+    {
+      "address": "88 Fictional St, Example Valley, CA 00104",
+      "score": 2,
+      "tier": "PASS",
+      "signals": [
+        "days_on_market+1",
+        "below_median+1"
+      ],
+      "arv": 480000,
+      "arv_source": "neighborhood_median",
+      "repair_level": "light",
+      "repairs": 22500,
+      "mao": 303500,
+      "suggested_offer": 288000,
+      "recommendation": "LONG",
+      "top_buyers": [
+        {
+          "buyer_id": "buyer-006",
+          "fit_score": 92
+        },
+        {
+          "buyer_id": "buyer-002",
+          "fit_score": 89
+        },
+        {
+          "buyer_id": "buyer-003",
+          "fit_score": 83
+        }
+      ]
+    },
+    {
+      "address": "401 Placeholder Ave, Demo Springs, CA 00105",
+      "score": 8,
+      "tier": "PRIORITY",
+      "signals": [
+        "days_on_market+2",
+        "price_reductions+2",
+        "keyword:motivated+1",
+        "keyword:condition+1",
+        "below_median+2"
+      ],
+      "arv": 560000,
+      "arv_source": "provided",
+      "repair_level": "heavy",
+      "repairs": 88000,
+      "mao": 294000,
+      "suggested_offer": 279000,
+      "recommendation": "LONG",
+      "top_buyers": [
+        {
+          "buyer_id": "buyer-004",
+          "fit_score": 100
+        }
+      ]
+    },
+    {
+      "address": "72 Example Ave, Sampleton, CA 00102",
+      "score": 6,
+      "tier": "WATCH",
+      "signals": [
+        "days_on_market+3",
+        "price_reductions+1",
+        "keyword:estate+1",
+        "below_median+1"
+      ],
+      "arv": 577500,
+      "arv_source": "comps",
+      "repair_level": "medium",
+      "repairs": 40000,
+      "mao": 354200,
+      "suggested_offer": 336000,
+      "recommendation": "LONG",
+      "top_buyers": [
+        {
+          "buyer_id": "buyer-001",
+          "fit_score": 100
+        },
+        {
+          "buyer_id": "buyer-003",
+          "fit_score": 83
+        }
+      ]
+    },
+    {
+      "address": "19 Sample Loop, Demo Springs, CA 00106",
+      "score": 11,
+      "tier": "PRIORITY",
+      "signals": [
+        "days_on_market+3",
+        "price_reductions+3",
+        "keyword:motivated+1",
+        "keyword:relocation+1",
+        "below_median+2",
+        "vacant+1"
+      ],
+      "arv": 520000,
+      "arv_source": "provided",
+      "repair_level": "light",
+      "repairs": 21000,
+      "mao": 328000,
+      "suggested_offer": 311500,
+      "recommendation": "STRONG",
+      "top_buyers": [
+        {
+          "buyer_id": "buyer-004",
+          "fit_score": 93
+        },
+        {
+          "buyer_id": "buyer-003",
+          "fit_score": 83
+        },
+        {
+          "buyer_id": "buyer-002",
+          "fit_score": 81
+        }
+      ]
+    }
+  ],
+  "leads": [
+    {
+      "company": "Greenleaf Wellness Dispensary",
+      "score": 16,
+      "tier": "HOT",
+      "signals": [
+        "regulatory_mandate",
+        "recent_incident",
+        "contract_expiring",
+        "decision_maker_reachable",
+        "active_expansion",
+        "compliance_requirement"
+      ]
+    },
+    {
+      "company": "Northgate Distribution Co.",
+      "score": 10,
+      "tier": "WARM",
+      "signals": [
+        "large_facility",
+        "recent_incident",
+        "decision_maker_reachable",
+        "vendor_dissatisfaction"
+      ]
+    },
+    {
+      "company": "Ridgeview Industrial Park",
+      "score": 10,
+      "tier": "WARM",
+      "signals": [
+        "industrial_park",
+        "recent_incident",
+        "no_current_vendor",
+        "compliance_requirement"
+      ]
+    },
+    {
+      "company": "Summit Ridge HOA",
+      "score": 9,
+      "tier": "COLD",
+      "signals": [
+        "recent_incident",
+        "contract_expiring",
+        "decision_maker_reachable",
+        "large_multifamily"
+      ]
+    },
+    {
+      "company": "Cornerstone Builders",
+      "score": 8,
+      "tier": "COLD",
+      "signals": [
+        "recent_incident",
+        "decision_maker_reachable",
+        "active_expansion",
+        "active_construction"
+      ]
+    },
+    {
+      "company": "Valley Care Medical Center",
+      "score": 6,
+      "tier": "COLD",
+      "signals": [
+        "decision_maker_reachable",
+        "active_expansion",
+        "compliance_requirement"
+      ]
+    },
+    {
+      "company": "Harvest Moon Cultivation",
+      "score": 16,
+      "tier": "HOT",
+      "signals": [
+        "regulatory_mandate",
+        "recent_incident",
+        "contract_expiring",
+        "decision_maker_reachable",
+        "compliance_requirement",
+        "vendor_dissatisfaction"
+      ]
+    },
+    {
+      "company": "Metro Freight Hub",
+      "score": 0,
+      "tier": "COLD",
+      "signals": []
+    },
+    {
+      "company": "Lakeside Logistics Center",
+      "score": 15,
+      "tier": "WARM",
+      "signals": [
+        "large_facility",
+        "recent_incident",
+        "contract_expiring",
+        "decision_maker_reachable",
+        "active_expansion",
+        "compliance_requirement"
+      ]
+    },
+    {
+      "company": "Oak Terrace Apartments",
+      "score": 7,
+      "tier": "COLD",
+      "signals": [
+        "recent_incident",
+        "decision_maker_reachable",
+        "vendor_dissatisfaction"
+      ]
+    }
+  ],
+  "briefs": [
+    {
+      "id": "brief-001",
+      "platforms": [
+        "youtube",
+        "tiktok"
+      ],
+      "warnings": [
+        "youtube: title truncated to 100 chars"
+      ]
+    },
+    {
+      "id": "brief-002",
+      "platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "brief-003",
+      "platforms": [
+        "linkedin"
+      ],
+      "warnings": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "_note": "Fictional market. ZIPs 00101–00106 are not real US ZIP codes. Replace with your own market's medians from a public source and record the source and date.",
+  "as_of": "2026-12-09",
+  "source": "synthetic",
+  "medians": {
+    "00101": 620000,
+    "00102": 580000,
+    "00103": 560000,
+    "00104": 480000,
+    "00105": 510000,
+    "00106": 450000
+  }
+}

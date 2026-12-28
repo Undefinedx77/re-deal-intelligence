@@ -1,0 +1,74 @@
+[
+  {
+    "id": "buyer-001",
+    "name": "Sample Capital Holdings LLC",
+    "email": "acquisitions@samplecapital.example.com",
+    "zips": ["00101", "00102"],
+    "max_price": 450000,
+    "min_beds": 3,
+    "max_repair_level": "heavy",
+    "strategies": ["flip"],
+    "closed_deals": 6,
+    "active": true
+  },
+  {
+    "id": "buyer-002",
+    "name": "Example Rentals Group LLC",
+    "email": "deals@examplerentals.example.com",
+    "zips": ["00104", "00105", "00106"],
+    "max_price": 350000,
+    "min_beds": 2,
+    "max_repair_level": "medium",
+    "strategies": ["rental"],
+    "closed_deals": 3,
+    "active": true
+  },
+  {
+    "id": "buyer-003",
+    "name": "Placeholder Home Buyers LLC",
+    "email": "offers@placeholderhomes.example.org",
+    "zips": [],
+    "max_price": 600000,
+    "min_beds": 0,
+    "max_repair_level": "medium",
+    "strategies": ["flip", "rental"],
+    "closed_deals": 1,
+    "active": true
+  },
+  {
+    "id": "buyer-004",
+    "name": "Demo Property Partners LLC",
+    "email": "team@demopartners.example.net",
+    "zips": ["00105", "00106"],
+    "max_price": 400000,
+    "min_beds": 0,
+    "max_repair_level": "heavy",
+    "strategies": ["flip"],
+    "closed_deals": 10,
+    "active": true
+  },
+  {
+    "id": "buyer-005",
+    "name": "Fictional Ventures LLC",
+    "email": "hello@fictionalventures.example.com",
+    "zips": ["00101"],
+    "max_price": 700000,
+    "min_beds": 0,
+    "max_repair_level": "light",
+    "strategies": ["rental"],
+    "closed_deals": 2,
+    "active": false
+  },
+  {
+    "id": "buyer-006",
+    "name": "Mock Street Investments LLC",
+    "email": "buy@mockstreet.example.org",
+    "zips": ["00103", "00104"],
+    "max_price": 450000,
+    "min_beds": 3,
+    "max_repair_level": "heavy",
+    "strategies": ["flip"],
+    "closed_deals": 4,
+    "active": true
+  }
+]

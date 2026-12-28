@@ -1,0 +1,111 @@
+{
+  "_note": "Reconstructed database definitions replacing the June Notion workspace. Types use Notion names; every table also imports into Google Sheets, Airtable or Excel from data-model/csv.",
+  "deal_pipeline": {
+    "title_property": "Address",
+    "properties": {
+      "Address": "title",
+      "ZIP": "rich_text",
+      "Listed Price": "number",
+      "Days on Market": "number",
+      "Price Reductions": "number",
+      "Beds": "number",
+      "Baths": "number",
+      "Sqft": "number",
+      "Neighborhood Median": "number",
+      "Score": "number",
+      "Tier": {
+        "select": [
+          "PRIORITY",
+          "WATCH",
+          "PASS"
+        ]
+      },
+      "Score Breakdown": "rich_text",
+      "ARV": "number",
+      "ARV Source": {
+        "select": [
+          "provided",
+          "comps",
+          "neighborhood_median",
+          "none"
+        ]
+      },
+      "Repair Level": {
+        "select": [
+          "light",
+          "medium",
+          "heavy"
+        ]
+      },
+      "Repairs": "number",
+      "Assignment Fee": "number",
+      "MAO": "number",
+      "Suggested Offer": "number",
+      "Recommendation": "rich_text",
+      "Top Buyer Matches": "rich_text",
+      "Status": {
+        "select": [
+          "New",
+          "Contacted",
+          "Negotiating",
+          "Under Contract",
+          "Assigned",
+          "Closed",
+          "Dead"
+        ]
+      },
+      "Source": "rich_text",
+      "Listing URL": "url",
+      "Created": "date"
+    }
+  },
+  "buyers_list": {
+    "title_property": "Name",
+    "properties": {
+      "Name": "title",
+      "Buyer ID": "rich_text",
+      "Email": "email",
+      "Target ZIPs": "multi_select",
+      "Max Price": "number",
+      "Min Beds": "number",
+      "Max Rehab": {
+        "select": [
+          "light",
+          "medium",
+          "heavy"
+        ]
+      },
+      "Strategies": {
+        "multi_select": [
+          "flip",
+          "rental",
+          "buy-and-hold"
+        ]
+      },
+      "Closed Deals": "number",
+      "Active": "checkbox"
+    }
+  },
+  "active_contracts": {
+    "title_property": "Property",
+    "properties": {
+      "Property": "title",
+      "Contract Price": "number",
+      "Assignment Fee": "number",
+      "Buyer": "rich_text",
+      "Contract Date": "date",
+      "Inspection Deadline": "date",
+      "Closing Date": "date",
+      "Assignment Disclosed to Seller": "checkbox",
+      "Status": {
+        "select": [
+          "Open",
+          "Inspection",
+          "Assigned",
+          "Closed",
+          "Cancelled"
+        ]
+      }
+    }
+  }
+}

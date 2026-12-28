@@ -1,0 +1,31 @@
+{
+  "_note": "Payloads that must be rejected (or downgraded with a warning). Used by tests and by the n8n Code-node simulation.",
+  "deals": [
+    {
+      "case": "missing address",
+      "payload": {
+        "zip_code": "00101",
+        "listed_price": 300000
+      },
+      "expect_error": "address is required"
+    },
+    {
+      "case": "bad zip",
+      "payload": {
+        "address": "1 Example Ave",
+        "zip_code": "1234",
+        "listed_price": 300000
+      },
+      "expect_error": "zip_code must be 5 digits"
+    },
+    {
+      "case": "zero price",
+      "payload": {
+        "address": "1 Example Ave",
+        "zip_code": "00101",
+        "listed_price": "call for price"
+      },
+      "expect_error": "listed_price must be a positive number"
+    }
+  ]
+}
