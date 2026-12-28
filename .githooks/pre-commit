@@ -1,0 +1,20 @@
+#!/bin/sh
+# Blocks a commit if gitleaks or the sensitive-data scanner finds anything.
+# Enabled by `git config core.hooksPath .githooks` (the npm `prepare` script does this).
+#   GITLEAKS_BIN        path to gitleaks if it is not on PATH
+#   SCAN_DENYLIST       comma-separated private terms (never commit them)
+#   SCAN_DENYLIST_FILE  or a file with one term per line, kept outside the repo
+set -eu
+
+GL="${GITLEAKS_BIN:-gitleaks}"
+if ! command -v "$GL" >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks not found. Install it or set GITLEAKS_BIN. Commit blocked." >&2
+  exit 1
+fi
+"$GL" git --pre-commit --staged --redact --no-banner
+
+if [ -n "${SCAN_DENYLIST_FILE:-}" ] && [ -z "${SCAN_DENYLIST:-}" ]; then
+  SCAN_DENYLIST="$(paste -sd, "$SCAN_DENYLIST_FILE")"
+  export SCAN_DENYLIST
+fi
+npm run --silent scan -- .

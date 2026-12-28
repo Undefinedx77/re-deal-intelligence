@@ -1,0 +1,22 @@
+# secrets and private terms
+.env
+.env.*
+!.env.example
+.scan-denylist
+
+# local data and output
+data/
+out/
+logs/
+*.log
+
+# tooling
+node_modules/
+coverage/
+dist/
+.DS_Store
+.aegis/
+*.gguf
+
+# porting workspace (reference JS being ported to TypeScript; never committed)
+.port-source/
