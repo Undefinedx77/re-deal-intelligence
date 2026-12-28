@@ -50,3 +50,12 @@ While the gate ran, the builder (Claude Code) reviewed the server and sink code 
 
 - The two pending reviews above.
 - `v0.1.0` is tagged only when the repo goes public.
+
+## Fix pass (2026-12-27)
+
+One pass of fixes before the owner's review, pushed as one push.
+
+- R-03 (above): `--row` fixed, with a test.
+- README: test count 199 → 200; the "How this was built" line now matches the reviews actually planned (see Status).
+- Dependabot: the `actions/checkout` and `actions/setup-node` updates were merged after CI passed on each; the TypeScript 7 group PR was closed, and TypeScript major updates are now ignored in `.github/dependabot.yml` (see `docs/DECISIONS.md`).
+- Gate re-run in a fresh clone at `80d7fef`: canary caught by all three tools, gitleaks on full history clean, scanner with the private denylist 0 findings, 200 tests passed, two repeat runs green, demo green with a normal and an empty environment.
