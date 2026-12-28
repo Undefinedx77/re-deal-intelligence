@@ -1,0 +1,7 @@
+id,name,email,zips,max_price,min_beds,max_repair_level,strategies,closed_deals,active
+buyer-001,Sample Capital Holdings LLC,acquisitions@samplecapital.example.com,00101;00102,450000,3,heavy,flip,6,true
+buyer-002,Example Rentals Group LLC,deals@examplerentals.example.com,00104;00105;00106,350000,2,medium,rental,3,true
+buyer-003,Placeholder Home Buyers LLC,offers@placeholderhomes.example.org,,600000,0,medium,flip;rental,1,true
+buyer-004,Demo Property Partners LLC,team@demopartners.example.net,00105;00106,400000,0,heavy,flip,10,true
+buyer-005,Fictional Ventures LLC,hello@fictionalventures.example.com,00101,700000,0,light,rental,2,false
+buyer-006,Mock Street Investments LLC,buy@mockstreet.example.org,00103;00104,450000,3,heavy,flip,4,true
