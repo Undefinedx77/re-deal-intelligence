@@ -92,6 +92,12 @@ describe('intake server', () => {
     expect(limited.headers.get('retry-after')).toBe('10');
   });
 
+  it('cuts off slow clients long before the Node default', async () => {
+    await start();
+    expect(server?.requestTimeout).toBe(15_000);
+    expect(server?.headersTimeout).toBe(10_000);
+  });
+
   it('health check, 404 and 405', async () => {
     const base = await start();
     expect(await (await fetch(`${base}/healthz`)).json()).toEqual({ ok: true });

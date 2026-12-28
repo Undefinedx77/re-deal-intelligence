@@ -68,6 +68,10 @@ function header(req: IncomingMessage, name: string): string | undefined {
   return Array.isArray(value) ? value[0] : value;
 }
 
+// Slow clients are cut off well before Node's 5-minute default request timeout.
+export const REQUEST_TIMEOUT_MS = 15_000;
+export const HEADERS_TIMEOUT_MS = 10_000;
+
 export function createIntakeServer(deps: IntakeDeps): Server {
   const now = deps.now ?? Date.now;
   const { config, log } = deps;
@@ -127,7 +131,7 @@ export function createIntakeServer(deps: IntakeDeps): Server {
     });
   }
 
-  return createServer((req, res) => {
+  const server = createServer((req, res) => {
     const path = (req.url ?? '/').split('?')[0];
     const run = async (): Promise<void> => {
       if (path === '/healthz') {
@@ -155,4 +159,7 @@ export function createIntakeServer(deps: IntakeDeps): Server {
       if (!res.headersSent) send(res, 500, { error: 'internal_error' });
     });
   });
+  server.requestTimeout = REQUEST_TIMEOUT_MS;
+  server.headersTimeout = HEADERS_TIMEOUT_MS;
+  return server;
 }
