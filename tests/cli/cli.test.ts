@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -85,6 +85,23 @@ describe('rdi CLI', () => {
     expect(r.code).toBe(1);
     expect(r.stderr).toContain('send failed');
   }, 20_000);
+
+  it('--row counts file rows, so it agrees with the "row N skipped" messages', async () => {
+    const deals = JSON.parse(readFileSync(sample('deals.sample.json'), 'utf8')) as Record<string, unknown>[];
+    const gap = join(dir, 'gap.json');
+    writeFileSync(gap, JSON.stringify([deals[0], { address: '' }, deals[2]]));
+    const third = String(deals[2]?.['address']);
+    for (const cmd of [['offer', gap], ['match', gap, sample('buyers.sample.json')]]) {
+      const ok = await run([...cmd, '--row', '3']);
+      expect(ok.code).toBe(0);
+      expect(ok.stderr).toContain('row 2 skipped');
+      expect(ok.stdout).toContain(third);
+      const bad = await run([...cmd, '--row', '2']);
+      expect(bad.code).toBe(2);
+      expect(bad.stderr).toContain('row 2 is invalid and was skipped');
+      expect((await run([...cmd, '--row', '4'])).stderr).toContain('--row must be between 1 and 3');
+    }
+  });
 
   it('skips invalid rows with a reason and keeps going', async () => {
     const r = await run(['score', new URL('invalid-payloads.json', SAMPLES).pathname]);

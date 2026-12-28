@@ -66,20 +66,36 @@ function rowNumber(value: string | undefined, count: number): number | undefined
   return n - 1;
 }
 
-async function analyzeFile(
+/** One entry per file row, in file order; `undefined` where the row was invalid (and reported). */
+async function analyzeRows(
   io: CliIO,
   path: string,
   buyers: readonly unknown[],
   opts: { medians?: MarketMedians | undefined; top?: number },
-): Promise<AnalyzedDeal[]> {
+): Promise<(AnalyzedDeal | undefined)[]> {
   const records = await readAll(fileSource(resolve(io.cwd, path)));
-  const out: AnalyzedDeal[] = [];
-  records.forEach((raw, i) => {
+  return records.map((raw, i) => {
     const r = analyzeDeal(raw, buyers, { ...(opts.medians ? { medians: opts.medians } : {}), ...(opts.top ? { top: opts.top } : {}) });
-    if (r.ok) out.push(r.value);
-    else io.stderr(`row ${i + 1} skipped: ${r.errors.join('; ')}\n`);
+    if (r.ok) return r.value;
+    io.stderr(`row ${i + 1} skipped: ${r.errors.join('; ')}\n`);
+    return undefined;
   });
-  return out;
+}
+
+const valid = (rows: readonly (AnalyzedDeal | undefined)[]): AnalyzedDeal[] => rows.filter((d): d is AnalyzedDeal => d !== undefined);
+
+async function analyzeFile(io: CliIO, path: string, buyers: readonly unknown[], opts: { medians?: MarketMedians | undefined; top?: number }): Promise<AnalyzedDeal[]> {
+  return valid(await analyzeRows(io, path, buyers, opts));
+}
+
+/** --row N means the Nth row of the file, the same numbering as the "row N skipped" messages. */
+function pickRow(rows: readonly (AnalyzedDeal | undefined)[], value: string | undefined): AnalyzedDeal[] {
+  if (value === undefined) return valid(rows);
+  const n = Number(value);
+  if (!Number.isInteger(n) || n < 1 || n > rows.length) throw new UsageError(`--row must be between 1 and ${rows.length}`);
+  const picked = rows[n - 1];
+  if (!picked) throw new UsageError(`row ${n} is invalid and was skipped`);
+  return [picked];
 }
 
 function need(positionals: readonly string[], index: number, what: string): string {
@@ -129,9 +145,7 @@ export async function main(argv: readonly string[], io: CliIO): Promise<number> 
         return 0;
       }
       case 'offer': {
-        const deals = await analyzeFile(io, need(positionals, 0, 'deals file'), [], { medians });
-        const index = rowNumber(values.row, deals.length);
-        const picked = index === undefined ? deals : [deals[index] as AnalyzedDeal];
+        const picked = pickRow(await analyzeRows(io, need(positionals, 0, 'deals file'), [], { medians }), values.row);
         for (const a of picked) {
           io.stdout(`${offerDetail(a)}\n\n`);
           if (values.letter) {
@@ -153,9 +167,8 @@ export async function main(argv: readonly string[], io: CliIO): Promise<number> 
         const buyers = await readAll(fileSource(resolve(io.cwd, need(positionals, 1, 'buyers file'))));
         const top = values.top === undefined ? undefined : Number(values.top);
         if (top !== undefined && (!Number.isInteger(top) || top < 1)) throw new UsageError('--top must be a positive whole number');
-        const deals = await analyzeFile(io, need(positionals, 0, 'deals file'), buyers, { medians, ...(top ? { top } : {}) });
-        const index = rowNumber(values.row, deals.length);
-        for (const a of index === undefined ? deals : [deals[index] as AnalyzedDeal]) io.stdout(`${matchDetail(a)}\n\n`);
+        const rows = await analyzeRows(io, need(positionals, 0, 'deals file'), buyers, { medians, ...(top ? { top } : {}) });
+        for (const a of pickRow(rows, values.row)) io.stdout(`${matchDetail(a)}\n\n`);
         return 0;
       }
       case 'demo': {

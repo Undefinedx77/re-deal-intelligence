@@ -76,3 +76,7 @@ Short architecture decision records. Each one says what was decided, why, and wh
 - Ties in buyer ranking break by plain string comparison instead of `localeCompare`, so the order doesn't depend on the machine's locale.
 
 None of these changes the golden results.
+
+## ADR-011: TypeScript major updates wait for typescript-eslint
+
+Dependabot ignores TypeScript major versions (`.github/dependabot.yml`): the TypeScript 7 update failed `npm ci` because typescript-eslint 8.77 doesn't support it yet, so a major moves only by hand, once the linter does.

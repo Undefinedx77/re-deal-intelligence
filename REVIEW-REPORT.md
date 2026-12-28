@@ -1,8 +1,17 @@
 # Review Report: re-deal-intelligence
 
-Phase 5 (verification gate), 2026-12-27, Node v22.24.0.
+## Status
 
-**Gate status: NOT PASSED.** Every automated check passes. The independent model review could not run (see "Independent review"), so the gate stays open until that is resolved.
+| Review | Status |
+|---|---|
+| Self-review during the build (Claude Code) | Done, below |
+| Joey Al | **Pending** |
+| Separate Claude session | **Pending** |
+| Gemini review | Not done (blocked, see below); the "How this was built" line doesn't claim it |
+
+The README's "How this was built" line ("Built with Claude Code. Reviewed by Joey Al and in a separate Claude session.") is **pending** until both reviews above are done. If either doesn't happen, the line must be changed before the repo goes public.
+
+The first Phase 5 run (below) was recorded on 2026-12-27 at `ee9c7c2`, when the Gemini review was still the plan. The fix pass after it is recorded under "Fix pass".
 
 ## Checks
 
@@ -35,9 +44,9 @@ While the gate ran, the builder (Claude Code) reviewed the server and sink code 
 |---|---|---|---|
 | R-01 | **Lost or failed writes under concurrency.** The intake server writes to its sink once per request. The JSON and CSV file sinks read the file, merge and replace it. Two overlapping writes collided on the temp file (`ENOENT` on rename) and could drop an update. Reproduced with 25 concurrent writes before the fix. | Writes are queued per sink, so one read-merge-write runs at a time, and a failed write doesn't block the queue. Two separate processes writing the same file are still not coordinated; this is documented in the code. | `tests/adapters/files.test.ts`: "concurrent writes to one sink lose no rows", "a failed write does not block the writes queued after it" |
 | R-02 | **Slow clients could hold connections.** The server used Node's defaults (5-minute request timeout). | `requestTimeout` 15 s and `headersTimeout` 10 s. | `tests/adapters/http.test.ts`: "cuts off slow clients long before the Node default" |
+| R-03 | **`--row N` skipped over invalid rows** in `offer` and `match`. After "row 2 skipped", `--row 3` picked the fourth row of the file, or failed as out of range. The same bug was fixed in b2b-lead-scoring-engine (its R-02). | `--row` now indexes file rows; picking an invalid row is a usage error that says so. `send` already indexed file rows. | `tests/cli/cli.test.ts`: "--row counts file rows, so it agrees with the "row N skipped" messages" |
 
-## Open items before push
+## Open items
 
-1. Run the independent review (or decide on a replacement), and fix every valid finding.
-2. If no independent review runs, change the README's "How this was built" line before any push.
-3. After the gate passes: tag `v0.1.0`.
+- The two pending reviews above.
+- `v0.1.0` is tagged only when the repo goes public.
