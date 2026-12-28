@@ -6,10 +6,12 @@
 |---|---|
 | Self-review during the build (Claude Code) | Done, below |
 | Independent review | Separate Claude session on commit `a0384c4`, 2026-12-27. Findings: 0. |
-| Owner review (Joey Al) | Not yet recorded |
+| Owner review (Joey Al) | Done, 2026-12-27: read the README on GitHub and reviewed the repository |
 | Gemini review | Not done: the CLI's free sign-in no longer supports this client. Not claimed anywhere |
 
-The README's "How this was built" line is: "Built with Claude Code. Independently reviewed in a separate Claude session. Details in REVIEW-REPORT.md." The owner review is added to it, and to this table, once Joey Al confirms he has read the README on GitHub.
+The README's "How this was built" line is: "Built with Claude Code. Independently reviewed in a separate Claude session, and reviewed by Joey Al. Details in REVIEW-REPORT.md."
+
+Owner review: Joey Al, 2026-12-27
 
 The first Phase 5 run (below) was recorded on 2026-12-27 at `ee9c7c2`, when the Gemini review was still the plan. The fix pass after it is recorded under "Fix pass".
 
@@ -48,7 +50,6 @@ While the gate ran, the builder (Claude Code) reviewed the server and sink code 
 
 ## Open items
 
-- The owner review (Joey Al), not yet recorded.
 - `v0.1.0` is tagged only when the repo goes public.
 
 ## Fix pass (2026-12-27)
