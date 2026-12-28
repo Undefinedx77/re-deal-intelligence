@@ -54,6 +54,27 @@ describe('sinks are idempotent', () => {
     expect(JSON.parse(readFileSync(join(dir, 'out', 'deals.json'), 'utf8'))).toEqual([{ id: 'a', score: 1 }, { id: 'b', score: 9 }, { id: 'c', score: 3 }]);
   });
 
+  it('concurrent writes to one sink lose no rows (the intake server writes per request)', async () => {
+    const json = jsonFileSink<{ id: string }>(join(dir, 'c.json'), (r) => r.id);
+    const csv = csvFileSink<DealRow>(join(dir, 'c.csv'), DEAL_ROW_COLUMNS, 'id');
+    const ids = Array.from({ length: 25 }, (_, i) => `id-${i}`);
+    await Promise.all(ids.map((id) => json.write([{ id }])));
+    await Promise.all(ids.map((id) => csv.write([row(id, 1)])));
+    expect(JSON.parse(readFileSync(join(dir, 'c.json'), 'utf8'))).toHaveLength(25);
+    expect(parseCsvRecords(readFileSync(join(dir, 'c.csv'), 'utf8'))).toHaveLength(25);
+  });
+
+  it('a failed write does not block the writes queued after it', async () => {
+    const idOf = (r: { id: string }) => {
+      if (r.id === 'bad') throw new Error('no id');
+      return r.id;
+    };
+    const sink = jsonFileSink<{ id: string }>(join(dir, 'q.json'), idOf);
+    const [first, second] = [sink.write([{ id: 'bad' }]), sink.write([{ id: 'b' }])];
+    await expect(first).rejects.toThrow('no id');
+    expect(await second).toEqual({ inserted: 1, updated: 0, total: 1 });
+  });
+
   it('CSV sink upserts by id, and rewriting the same rows changes nothing', async () => {
     const path = join(dir, 'deals.csv');
     const sink = csvFileSink<DealRow>(path, DEAL_ROW_COLUMNS, 'id');

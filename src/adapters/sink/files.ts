@@ -20,6 +20,20 @@ async function atomicWrite(path: string, content: string): Promise<void> {
   await rename(tmp, path);
 }
 
+/**
+ * Run one write at a time per sink. Each write reads the file, merges and replaces it, so two
+ * overlapping writes in the same process would collide on the temp file or lose an update.
+ * This does not protect against two separate processes writing the same file.
+ */
+function serialized<T>(write: (rows: readonly T[]) => Promise<WriteResult>): (rows: readonly T[]) => Promise<WriteResult> {
+  let tail: Promise<unknown> = Promise.resolve();
+  return (rows) => {
+    const run = tail.then(() => write(rows));
+    tail = run.catch(() => undefined);
+    return run;
+  };
+}
+
 function upsert<T>(existing: Map<string, T>, rows: readonly T[], idOf: (row: T) => string): WriteResult {
   let inserted = 0;
   let updated = 0;
@@ -36,14 +50,14 @@ function upsert<T>(existing: Map<string, T>, rows: readonly T[], idOf: (row: T) 
 export function jsonFileSink<T>(path: string, idOf: (row: T) => string): Sink<T> {
   return {
     id: `json:${path}`,
-    async write(rows) {
+    write: serialized<T>(async (rows) => {
       const text = await readIfExists(path);
       const current = text ? (JSON.parse(text) as T[]) : [];
       const map = new Map(current.map((row) => [idOf(row), row] as const));
       const result = upsert(map, rows, idOf);
       await atomicWrite(path, `${JSON.stringify([...map.values()], null, 2)}\n`);
       return result;
-    },
+    }),
   };
 }
 
@@ -52,7 +66,7 @@ export function csvFileSink<T extends object>(path: string, columns: readonly (k
   const idOf = (row: Record<string, unknown>) => String(row[idColumn]);
   return {
     id: `csv:${path}`,
-    async write(rows) {
+    write: serialized<T>(async (rows) => {
       const text = await readIfExists(path);
       const map = new Map<string, Record<string, unknown>>();
       for (const record of text ? parseCsvRecords(text) : []) {
@@ -62,7 +76,7 @@ export function csvFileSink<T extends object>(path: string, columns: readonly (k
       const body = [...map.values()].map((row) => columns.map((c) => row[c]));
       await atomicWrite(path, toCsv([columns, ...body]));
       return result;
-    },
+    }),
   };
 }
 
