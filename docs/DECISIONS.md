@@ -80,3 +80,7 @@ None of these changes the golden results.
 ## ADR-011: TypeScript major updates wait for typescript-eslint
 
 Dependabot ignores TypeScript major versions (`.github/dependabot.yml`): the TypeScript 7 update failed `npm ci` because typescript-eslint 8.77 doesn't support it yet, so a major moves only by hand, once the linter does.
+
+## ADR-012: @types/node follows the lowest supported Node
+
+Dependabot ignores major `@types/node` updates, so the types match Node 22 (the `engines` floor) and code can't use APIs that Node 22 lacks.

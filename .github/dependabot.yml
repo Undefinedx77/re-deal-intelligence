@@ -11,6 +11,9 @@ updates:
       # TypeScript majors wait until typescript-eslint supports them (see docs/DECISIONS.md)
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
+      # @types/node stays on the major of the lowest supported Node (22)
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
