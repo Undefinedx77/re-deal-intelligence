@@ -16,3 +16,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Signed client with full-jitter retries.
 - Golden-parity tests against the reference results for all 12 sample deals.
 - gitleaks and sensitive-data scanning in a pre-commit hook and in CI.
+
+### Requirements
+
+- Node 22.13 or newer. CI tests Node 22 and 24.

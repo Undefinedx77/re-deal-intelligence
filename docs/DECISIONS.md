@@ -35,10 +35,12 @@ Short architecture decision records. Each one says what was decided, why, and wh
 |---|---|---|
 | `zod` | runtime | Validates config, deals, buyers and the medians file, with readable messages |
 | `typescript` 6.0 | dev | Strict type checking. Pinned below 6.1 because `typescript-eslint` supports `<6.1`. |
-| `vitest` 4, `@vitest/coverage-v8` | dev | Tests and the coverage gate. Vitest 5 needs Node 22, and this targets Node 20. |
+| `vitest` 5, `@vitest/coverage-v8` 5 | dev | Tests and the coverage gate |
 | `eslint` 10, `@eslint/js`, `typescript-eslint` | dev | Lint, including `no-eval` / `no-new-func` |
 | `tsx` | dev | Runs the CLI and scripts from source, so `npm run demo` needs no build step |
-| `@types/node` 20 | dev | Node 20 API types |
+| `@types/node` 22 | dev | Node 22 API types (the minimum supported runtime) |
+
+**Runtime floor: Node 22.13.** Node 20 reached end-of-life on 2026-04-30, so the minimum is the Node 22 LTS line. It is 22.13 rather than 22.0 because ESLint 10 needs 22.13 and Vitest 5 needs 22.12. CI runs on Node 22 and 24. The runtime code itself uses nothing newer than Node 20 APIs. The floor is about running a supported, patched Node, not about features.
 
 **Not used:** an HTTP framework (`node:http` is enough for two routes and keeps the request path visible), a CSV library (RFC 4180 parse and write is about 90 lines with its own tests, including formula escaping), an HTTP client (Node 20 `fetch`), a CLI framework (`node:util` `parseArgs`), and git-hook managers (plain `.githooks/` plus `core.hooksPath`).
 
