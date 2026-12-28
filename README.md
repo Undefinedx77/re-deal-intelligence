@@ -132,7 +132,7 @@ The call compares the list price to those numbers: STRONG (at or below the sugge
 
 These numbers come from this repo's own test run on the synthetic samples, not from production use.
 
-- **196 tests** in 15 files (vitest), all passing.
+- **199 tests** in 15 files (vitest), all passing on Node 22.
 - **Golden parity: 12 of 12 sample deals** match the reference results on every field (score, tier, signals, ARV and source, repair level, repairs, MAO, suggested offer, call, top 3 buyers). The reference file is pinned by SHA-256.
 - **Coverage of `src/core`: 100% of lines, 95.2% of branches** (CI fails under 80%).
 - HMAC tests cover a tampered body, a tampered timestamp, a replay outside the window, a replay inside it, a future timestamp, a wrong secret and malformed headers.
