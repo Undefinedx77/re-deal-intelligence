@@ -2,7 +2,9 @@
 
 ## Reporting a vulnerability
 
-Please report it privately through GitHub: on this repository's **Security** tab, choose **Report a vulnerability**. Don't open a public issue for a security problem. I aim to acknowledge reports within 7 days.
+Please report it privately through GitHub: on this repository's **Security** tab, choose **Report a vulnerability**. Don't open a public issue for a security problem.
+
+I aim to acknowledge reports within 7 days.
 
 ## Supported versions
 

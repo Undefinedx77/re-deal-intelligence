@@ -62,7 +62,7 @@ The core is pure functions with no file, network or clock access. Adapters do th
 
 ## Quickstart
 
-Node 20.19 or newer. No API keys, no accounts, no `.env` file.
+Node 22.13 or newer (Node 22 or 24 LTS). No API keys, no accounts, no `.env` file.
 
 ```bash
 git clone https://github.com/Undefinedx77/re-deal-intelligence.git
@@ -128,9 +128,9 @@ The call compares the list price to those numbers: STRONG (at or below the sugge
 
 **Intake server (optional).** `rdi serve` accepts `POST /deals` with an HMAC-SHA256 signature over `timestamp.body`, a 5-minute window and a seen-signature cache against replays. Each client IP gets a token-bucket rate limit (`429` + `Retry-After`) and bodies over the size cap are refused (`413`). Responses carry error codes, never payload values. `rdi send` is the matching client: it signs every attempt fresh and retries `429`/`5xx` with jittered backoff.
 
-## Results
+## Verification results (synthetic sample data)
 
-These numbers come from this repo's own test run, not from production use.
+These numbers come from this repo's own test run on the synthetic samples, not from production use.
 
 - **196 tests** in 15 files (vitest), all passing.
 - **Golden parity: 12 of 12 sample deals** match the reference results on every field (score, tier, signals, ARV and source, repair level, repairs, MAO, suggested offer, call, top 3 buyers). The reference file is pinned by SHA-256.
